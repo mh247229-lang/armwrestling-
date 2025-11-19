@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Home, Dumbbell, Book, Brain, Settings } from 'lucide-react';
-import { AppState, Session, UserProfile } from './types';
+import { AppState, UserProfile } from './types';
 import { DEFAULT_STATE, STORAGE_KEY } from './constants';
-import { uid } from './utils';
 import Onboarding from './components/Onboarding';
 import HomeTab from './components/HomeTab';
 import WorkoutsTab from './components/WorkoutsTab';
@@ -20,7 +19,6 @@ const App: React.FC = () => {
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        // Merge saved state with default state to ensure new fields (like exerciseNotes) are present
         setState({ ...DEFAULT_STATE, ...parsed });
       } catch (e) {
         console.error("Failed to load state", e);
